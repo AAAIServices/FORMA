@@ -15,7 +15,7 @@ const EASE_IO = 'cubic-bezier(.65, 0, .35, 1)';
 const money = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0, minimumFractionDigits: 0 });
 const fmt = (n) => money.format(n);
 const pad = (n) => String(n).padStart(2, '0');
-const img = (name) => `assets/img/${name}.svg`;
+const img = (name) => `assets/img/${name}.svg`; const photo = (name) => `assets/img/${name}.webp`;
 const sizeLabel = (s) => (s === 'U' ? 'Talla única' : `Talla ${s}`);
 const totalStock = (p) => Object.values(p.stock).reduce((a, b) => a + b, 0);
 
@@ -406,8 +406,8 @@ function card(p, { wide = false, eager = false } = {}) {
   return `<article class="card">
     <a class="card__link" href="#/producto/${p.id}" data-morph>
       <div class="frame ${wide ? 'r-85' : 'r-45'}">
-        <img class="main-img" src="${img(mainName)}" width="${w}" height="${h}" alt="" ${eager ? '' : 'loading="lazy"'} decoding="async">
-        <img class="alt-img" src="${img(`p-${p.id}-2`)}" width="800" height="1000" alt="" loading="lazy" decoding="async">
+        <img class="main-img" src="${photo(`p-${p.id}-lateral`)}" width="768" height="1024" alt="${p.name} en ${p.color.name}, vista de tres cuartos." ${eager ? '' : 'loading="lazy"'} decoding="async">
+        <img class="alt-img" src="${photo(`p-${p.id}-espalda`)}" width="768" height="1024" alt="${p.name} en ${p.color.name}, vista de espalda." loading="lazy" decoding="async">
       </div>
       <div class="card__meta">
         <h3 class="card__name">${p.name}</h3><span class="price">${fmt(p.price)}</span>
@@ -437,9 +437,9 @@ function renderFooter() {
 function viewHome() {
   const sel = ['voladizo', 'fuste', 'muro', 'arco', 'boveda'].map((id) => byId[id]);
   const trip = [
-    { c: collectionById.planta, im: 'look-01', alt: lookAlt(looks[0]) },
-    { c: collectionById.alzado, im: 'look-02', alt: lookAlt(looks[1]) },
-    { c: collectionById.seccion, im: 'look-06', alt: lookAlt(looks[5]) },
+    { c: collectionById.planta, im: 'p-voladizo-lateral', alt: byId.voladizo.alt[0] },
+    { c: collectionById.alzado, im: 'p-fuste-lateral', alt: byId.fuste.alt[0] },
+    { c: collectionById.seccion, im: 'p-muro-lateral', alt: byId.muro.alt[0] },
   ];
   return {
     name: 'home',
@@ -482,8 +482,8 @@ function viewHome() {
           .map(
             ({ c, im, alt }, i) => `
           <a class="triptych__item" href="#/coleccion?c=${c.id}">
-            <span class="triptych__num" aria-hidden="true">${c.numeral}</span>
-            <div data-speed="${[0.04, -0.03, 0.06][i]}"><div class="frame r-45" data-reveal="clip"><img src="${img(im)}" width="800" height="1000" alt="${alt}" loading="lazy" decoding="async"></div></div>
+            <span class="triptych__num">Colección ${c.numeral}</span>
+            <div data-speed="${[0.04, -0.03, 0.06][i]}"><div class="frame r-45" data-reveal="clip"><img src="${photo(im)}" width="768" height="1024" alt="${alt}" loading="lazy" decoding="async"></div></div>
             <div class="triptych__name"><h3>${c.name}</h3><span>Ver ${products.filter((p) => p.collection === c.id).length} prendas ${ARROW}</span></div>
             <p class="muted">${c.line}</p>
           </a>`,
@@ -952,7 +952,7 @@ function viewProduct(params, id) {
   const sameCol = products.filter((x) => x.collection === p.collection && x.id !== p.id).map((x) => x.id);
   const related = [...new Set([...partners, ...sameCol])].slice(0, 4).map((x) => byId[x]);
   const shots = [1, 2, 3, 4].map((n, i) => ({ src: img(`p-${p.id}-${n}`), alt: p.alt[i], label: ['Cuerpo entero', 'Plano medio', 'Tejido', 'Confección'][i] }));
-  shots.push(
+  shots.unshift(
     { src: `assets/img/p-${p.id}-lateral.webp`, alt: `${p.name} en ${p.color.name}, vista lateral de tres cuartos sobre una modelo.`, label: 'Vista lateral', width: 768, height: 1024 },
     { src: `assets/img/p-${p.id}-espalda.webp`, alt: `${p.name} en ${p.color.name}, vista de espalda sobre una modelo.`, label: 'Vista de espalda', width: 768, height: 1024 },
   );
