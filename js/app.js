@@ -430,7 +430,7 @@ function renderFooter() {
       </ul></nav>
       <p class="footer__credit">FORMA es una marca ficticia. Concepto, dirección de arte, diseño y desarrollo de <strong>AAAIServices</strong> para su portfolio. Prendas, precios, existencias e imágenes son inventados y la compra es una simulación. <a href="#/proyecto">Cómo se hizo</a>.</p>
     </div>
-    <div class="footer__base"><span>© ${new Date().getFullYear()} AAAIServices · Concepto de portfolio</span><span>Ninguna compra es real</span></div>`;
+    <div class="footer__base"><span><strong>© 2026 AAAIServices. Todos los derechos reservados.</strong></span><span>Ninguna compra es real</span></div>`;
 }
 
 /* ═══════════════════════ INICIO ═══════════════════════ */
