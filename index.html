@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>FORMA — Ropa con estructura</title>
+  <meta name="description" content="FORMA es una marca de ropa ficticia inspirada en la arquitectura. Concepto de tienda creado por AAAIServices para su portfolio.">
+  <meta name="theme-color" content="#F2EEE6">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231C1B19'/%3E%3Cpath d='M9 7h14v4H13v4h8v4h-8v6H9z' fill='%23F2EEE6'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Syne:wght@500;600;700;800&display=swap">
+  <link rel="preload" as="image" href="assets/img/hero-tall.svg" media="(max-width: 767px)">
+  <link rel="preload" as="image" href="assets/img/hero-wide.svg" media="(min-width: 768px)">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    document.documentElement.classList.add('js');
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
+  </script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Saltar al contenido</a>
+
+  <header class="site-header" id="header">
+    <a class="logo" href="#/" aria-label="FORMA, inicio">FORMA</a>
+    <nav class="nav" aria-label="Principal">
+      <ul>
+        <li><a href="#/lookbook" data-nav="lookbook">Lookbook</a></li>
+        <li><a href="#/coleccion" data-nav="coleccion">Colección</a></li>
+        <li><a href="#/sobre" data-nav="sobre">Sobre FORMA</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <button class="cart-btn" type="button" id="cart-open" aria-haspopup="dialog" aria-controls="cart">
+        <span>Cesta</span> <span class="cart-count" id="cart-count" aria-hidden="true">0</span>
+        <span class="visually-hidden" id="cart-count-label">, vacía</span>
+      </button>
+      <button class="menu-btn" type="button" id="menu-open" aria-haspopup="dialog" aria-controls="menu">
+        <span class="menu-btn__bars" aria-hidden="true"></span><span class="visually-hidden">Abrir menú</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <noscript>
+      <section class="noscript">
+        <p class="eyebrow">FORMA · concepto de AAAIServices</p>
+        <h1 class="display">Ropa con estructura.</h1>
+        <p>Esta tienda conceptual necesita JavaScript para el catálogo, la cesta y las transiciones. Actívalo para recorrerla.</p>
+        <img src="assets/img/look-03.svg" width="800" height="1000" alt="Figura con el Abrigo Arco en arena delante de un hueco en arco.">
+      </section>
+    </noscript>
+  </main>
+
+  <footer class="site-footer" id="footer"></footer>
+
+  <dialog class="menu" id="menu" aria-label="Menú">
+    <div class="menu__inner">
+      <div class="menu__top">
+        <span class="logo" aria-hidden="true">FORMA</span>
+        <button class="icon-btn" type="button" data-close>Cerrar<span class="visually-hidden"> menú</span></button>
+      </div>
+      <nav aria-label="Menú móvil">
+        <ol class="menu__list">
+          <li><a href="#/"><span class="menu__num" aria-hidden="true">00</span>Inicio</a></li>
+          <li><a href="#/lookbook"><span class="menu__num" aria-hidden="true">01</span>Lookbook</a></li>
+          <li><a href="#/coleccion"><span class="menu__num" aria-hidden="true">02</span>Colección</a></li>
+          <li><a href="#/sobre"><span class="menu__num" aria-hidden="true">03</span>Sobre FORMA</a></li>
+        </ol>
+      </nav>
+      <p class="menu__foot"><a href="#/proyecto">Un concepto de AAAIServices →</a></p>
+    </div>
+  </dialog>
+
+  <dialog class="cart" id="cart" aria-labelledby="cart-title">
+    <div class="cart__panel" id="cart-panel"></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="visually-hidden" id="announcer" aria-live="polite"></div>
+</body>
+</html>
