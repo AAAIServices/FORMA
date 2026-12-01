@@ -15,7 +15,8 @@ const EASE_IO = 'cubic-bezier(.65, 0, .35, 1)';
 const money = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0, minimumFractionDigits: 0 });
 const fmt = (n) => money.format(n);
 const pad = (n) => String(n).padStart(2, '0');
-const img = (name) => `assets/img/${name}.svg`; const photo = (name) => `assets/img/${name}.webp`;
+const img = (name) => `assets/img/${name}.svg`;
+const photo = (name) => `assets/img/${name}.webp`;
 const sizeLabel = (s) => (s === 'U' ? 'Talla única' : `Talla ${s}`);
 const totalStock = (p) => Object.values(p.stock).reduce((a, b) => a + b, 0);
 
@@ -401,7 +402,6 @@ function lines(textLines, start = 0) {
 }
 function card(p, { wide = false, eager = false } = {}) {
   const c = collectionById[p.collection];
-  const mainName = wide ? `p-${p.id}-w` : `p-${p.id}-1`;
   const [w, h] = wide ? [1600, 1000] : [800, 1000];
   return `<article class="card">
     <a class="card__link" href="#/producto/${p.id}" data-morph>
@@ -951,11 +951,12 @@ function viewProduct(params, id) {
   const partners = [...new Set(inLooks.flatMap((l) => l.items.map((i) => i.id)))].filter((x) => x !== p.id);
   const sameCol = products.filter((x) => x.collection === p.collection && x.id !== p.id).map((x) => x.id);
   const related = [...new Set([...partners, ...sameCol])].slice(0, 4).map((x) => byId[x]);
-  const shots = [1, 2, 3, 4].map((n, i) => ({ src: img(`p-${p.id}-${n}`), alt: p.alt[i], label: ['Cuerpo entero', 'Plano medio', 'Tejido', 'Confección'][i] }));
-  shots.unshift(
-    { src: `assets/img/p-${p.id}-lateral.webp`, alt: `${p.name} en ${p.color.name}, vista lateral de tres cuartos sobre una modelo.`, label: 'Vista lateral', width: 768, height: 1024 },
-    { src: `assets/img/p-${p.id}-espalda.webp`, alt: `${p.name} en ${p.color.name}, vista de espalda sobre una modelo.`, label: 'Vista de espalda', width: 768, height: 1024 },
-  );
+  const shots = [
+    { src: photo(`p-${p.id}-lateral`), alt: `${p.name} en ${p.color.name}, vista de tres cuartos sobre una modelo.`, label: 'Vista de tres cuartos', width: 768, height: 1024 },
+    { src: photo(`p-${p.id}-espalda`), alt: `${p.name} en ${p.color.name}, vista de espalda sobre una modelo.`, label: 'Vista de espalda', width: 768, height: 1024 },
+    { src: photo(`p-${p.id}-frontal`), alt: `${p.name} en ${p.color.name}, vista frontal sobre una modelo.`, label: 'Vista frontal', width: 768, height: 1024 },
+    { src: photo(`p-${p.id}-perfil`), alt: `${p.name} en ${p.color.name}, vista de perfil sobre una modelo.`, label: 'Vista de perfil', width: 768, height: 1024 },
+  ];
   const sizes = p.oneSize ? [] : SIZES;
   const ms = p.measures;
   const measureRows = (p.oneSize ? ['U'] : SIZES)
