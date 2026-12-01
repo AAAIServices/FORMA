@@ -449,8 +449,8 @@ function viewHome() {
     <section class="hero is-entering" aria-labelledby="hero-title">
       <div class="hero__media">
         <picture>
-          <source media="(min-width: 768px)" srcset="${img('hero-wide')}" width="1600" height="1000">
-          <img src="${img('hero-tall')}" width="800" height="1200" fetchpriority="high" alt="Campaña de la colección 01: figura con el Abrigo Arco en arena y el Pantalón Pilar, de pie dentro de un hueco en arco iluminado desde la izquierda.">
+          <source media="(min-width: 768px)" srcset="${photo('hero-wide')}" width="1600" height="1000">
+          <img src="${photo('hero-tall')}" width="800" height="1200" fetchpriority="high" alt="Modelo con el Abrigo Arco en arena y el Pantalón Pilar, de pie dentro de un arco de piedra iluminado desde la izquierda.">
         </picture>
       </div>
       <div class="hero__copy">
