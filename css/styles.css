@@ -253,7 +253,7 @@ main { display: block; min-height: 100svh; outline: none; }
 /* colecciones: tríptico que rompe la retícula */
 .triptych { padding: 0 var(--gutter) 96px; display: grid; gap: 56px; }
 .triptych__item { display: grid; gap: 14px; text-decoration: none; position: relative; }
-.triptych__num { font: 700 clamp(64px, 18vw, 120px)/.8 var(--display); letter-spacing: -.05em; color: var(--ink); }
+.triptych__num { font: 600 clamp(12px, 1.2vw, 16px)/1 var(--sans); letter-spacing: .1em; color: var(--stone-text); }
 .triptych__item .frame { transition: transform var(--t-med) var(--ease-out); }
 .triptych__item:hover .frame img { transform: scale(1.03); }
 .triptych__item .frame img { transition: transform 1.2s var(--ease-out); }
@@ -265,7 +265,7 @@ main { display: block; min-height: 100svh; outline: none; }
   .triptych__item:nth-child(1) { grid-column: 1 / 5; margin-top: 120px; }
   .triptych__item:nth-child(2) { grid-column: 5 / 10; }
   .triptych__item:nth-child(3) { grid-column: 9 / 13; margin-top: 260px; z-index: 2; }
-  .triptych__num { position: absolute; top: -.45em; left: -.06em; z-index: 2; mix-blend-mode: multiply; }
+  .triptych__num { position: static; }
   .triptych__item:nth-child(2) .triptych__num { left: auto; right: -.06em; }
 }
 
