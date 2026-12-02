@@ -228,11 +228,22 @@ function observeReveals(scope) {
   const els = $$('[data-reveal]', scope);
   if (!motion() || !('IntersectionObserver' in window)) return els.forEach((e) => e.classList.add('is-in'));
   io?.disconnect();
+  // Un elemento recortado por clip-path tiene área visible cero y el observador nunca lo vería:
+  // los recortes se observan a través de su contenedor, que no está recortado.
+  const targets = new Map();
   io = new IntersectionObserver(
-    (entries) => entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } }),
-    { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
+    (entries) => entries.forEach((en) => {
+      if (!en.isIntersecting) return;
+      targets.get(en.target)?.forEach((e) => e.classList.add('is-in'));
+      io.unobserve(en.target);
+    }),
+    { rootMargin: '0px 0px -8% 0px', threshold: 0 },
   );
-  els.forEach((e) => io.observe(e));
+  els.forEach((e) => {
+    const t = e.dataset.reveal === 'clip' ? e.parentElement : e;
+    if (!targets.has(t)) { targets.set(t, []); io.observe(t); }
+    targets.get(t).push(e);
+  });
 }
 
 let parallaxEls = [];
@@ -483,7 +494,7 @@ function viewHome() {
             ({ c, im, alt }, i) => `
           <a class="triptych__item" href="#/coleccion?c=${c.id}">
             <span class="triptych__num">Colección ${c.numeral}</span>
-            <div data-speed="${[0.04, -0.03, 0.06][i]}"><div class="frame r-45" data-reveal="clip"><img src="${photo(im)}" width="768" height="1024" alt="${alt}" loading="lazy" decoding="async"></div></div>
+            <div><div class="frame r-45" data-reveal="clip"><img src="${photo(im)}" width="768" height="1024" alt="${alt}" loading="lazy" decoding="async"></div></div>
             <div class="triptych__name"><h3>${c.name}</h3><span>Ver ${products.filter((p) => p.collection === c.id).length} prendas ${ARROW}</span></div>
             <p class="muted">${c.line}</p>
           </a>`,
