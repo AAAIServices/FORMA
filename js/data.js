@@ -324,8 +324,8 @@ export const looks = [
     outfit: ['pilar', 'voladizo'],
     note: 'Un hombro que no termina donde termina el brazo. La luz entra por una ventana alta y corta la figura en planos.',
     items: [
-      { id: 'voladizo', at: [446, 330] },
-      { id: 'pilar', at: [372, 720] },
+      { id: 'voladizo', at: [510, 360] },
+      { id: 'pilar', at: [510, 710] },
     ],
   },
   {
@@ -335,7 +335,7 @@ export const looks = [
     fig: { tx: 70, ty: 20, s: 0.98 },
     outfit: ['fuste'],
     note: 'Dos verticales en paralelo: una de piedra, otra de crepé. Al caminar, los pliegues se separan.',
-    items: [{ id: 'fuste', at: [430, 640] }],
+    items: [{ id: 'fuste', at: [367, 531] }],
   },
   {
     id: 3,
@@ -345,8 +345,8 @@ export const looks = [
     outfit: ['pilar', 'arco'],
     note: 'El abrigo repite la curva del hueco que tiene detrás. Debajo, la pierna recta del Pilar mantiene el apoyo.',
     items: [
-      { id: 'arco', at: [452, 420] },
-      { id: 'pilar', at: [380, 820] },
+      { id: 'arco', at: [469, 396] },
+      { id: 'pilar', at: [469, 813] },
     ],
   },
   {
@@ -357,8 +357,8 @@ export const looks = [
     outfit: ['dintel', 'boveda'],
     note: 'Una horizontal sobre los hombros y una curva desde la cadera. Arriba sostiene, abajo se abre.',
     items: [
-      { id: 'dintel', at: [430, 300] },
-      { id: 'boveda', at: [372, 600] },
+      { id: 'dintel', at: [430, 320] },
+      { id: 'boveda', at: [430, 670] },
     ],
   },
   {
@@ -369,9 +369,9 @@ export const looks = [
     outfit: ['reticula', 'pilar', 'viga'],
     note: 'Tres capas, tres materiales, una sola línea de cintura. La escalera dibuja la diagonal que el conjunto evita.',
     items: [
-      { id: 'viga', at: [444, 560] },
-      { id: 'reticula', at: [303, 420] },
-      { id: 'pilar', at: [372, 790] },
+      { id: 'viga', at: [357, 541] },
+      { id: 'reticula', at: [357, 347] },
+      { id: 'pilar', at: [357, 796] },
     ],
   },
   {
@@ -382,9 +382,9 @@ export const looks = [
     outfit: ['pilar', 'muro', 'tensor'],
     note: 'Una diagonal tensada sobre un muro de punto. La bufanda es la única línea que no es vertical ni horizontal.',
     items: [
-      { id: 'tensor', at: [398, 360] },
-      { id: 'muro', at: [462, 450] },
-      { id: 'pilar', at: [428, 760] },
+      { id: 'tensor', at: [450, 320] },
+      { id: 'muro', at: [450, 470] },
+      { id: 'pilar', at: [450, 770] },
     ],
   },
 ];

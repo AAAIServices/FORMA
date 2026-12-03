@@ -36,7 +36,7 @@ const BACKDROP_TEXT = {
 };
 const listJoin = (arr) => (arr.length < 2 ? arr.join('') : `${arr.slice(0, -1).join(', ')} y ${arr.at(-1)}`);
 const lookAlt = (l) =>
-  `Conjunto ${l.title}: figura de cuerpo entero con ${listJoin(l.items.map((i) => `${byId[i.id].name} en ${byId[i.id].color.name.toLowerCase()}`))}, ${BACKDROP_TEXT[l.backdrop]}.`;
+  `Conjunto ${l.title}: modelo de cuerpo entero con ${listJoin(l.items.map((i) => `${byId[i.id].name} en ${byId[i.id].color.name.toLowerCase()}`))}, ${BACKDROP_TEXT[l.backdrop]}.`;
 
 /* ═══════════════════════ cesta (se conserva durante la visita) ═══════════════════════ */
 const cart = (() => {
@@ -163,7 +163,7 @@ function renderCart() {
         const max = p.stock[l.size];
         const key = `${l.id}|${l.size}`;
         return `<li class="line" data-key="${key}">
-          <a class="line__img" href="#/producto/${p.id}" tabindex="-1" aria-hidden="true"><img src="${img(`p-${p.id}-1`)}" width="800" height="1000" alt="" loading="lazy"></a>
+          <a class="line__img" href="#/producto/${p.id}" tabindex="-1" aria-hidden="true"><img src="${photo(`p-${p.id}-lateral`)}" width="768" height="1024" alt="" loading="lazy"></a>
           <div class="line__body">
             <div class="line__top"><a href="#/producto/${p.id}">${p.name}</a><span class="price">${fmt(p.price * l.qty)}</span></div>
             <p class="line__sub">${sizeLabel(l.size)} · ${p.color.name} · ${fmt(p.price)} / ud.</p>
@@ -514,7 +514,7 @@ function viewHome() {
     </section>
 
     <section class="teaser" aria-labelledby="teaser-t">
-      <div class="teaser__media" data-reveal="clip"><div class="frame r-85"><img src="${img('teaser-wide')}" width="1600" height="1000" alt="Dos conjuntos del lookbook bajo la luz de una ventana: Top Dintel con Falda Bóveda, y Jersey Muro con Bufanda Tensor y Pantalón Pilar." loading="lazy" decoding="async"></div></div>
+      <div class="teaser__media" data-reveal="clip"><div class="frame r-85"><img src="${photo('teaser-wide')}" width="1600" height="1000" alt="Dos modelos con conjuntos de FORMA: Top Dintel con Falda Bóveda, y Jersey Muro con Bufanda Tensor y Pantalón Pilar." loading="lazy" decoding="async"></div></div>
       <h2 class="teaser__title" id="teaser-t" data-speed="-0.06">Lookbook</h2>
       <div class="teaser__foot">
         <p class="muted">Seis conjuntos fotografiados frente a seis elementos de arquitectura. Cada punto sobre la imagen abre la prenda.</p>
@@ -550,7 +550,7 @@ function viewLookbook(params, n) {
               (l, i) => `
             <div class="lb__slide" role="group" aria-roledescription="conjunto" aria-label="Conjunto ${i + 1} de ${looks.length}: ${l.title}" data-i="${i}">
               <div class="lb__fwrap"><div class="lb__figure">
-                <div class="frame"><img id="look-img-${l.id}" src="${img(`look-${pad(l.id)}`)}" width="800" height="1000" alt="${lookAlt(l)}" draggable="false" ${Math.abs(i - start) > 1 ? 'loading="lazy"' : ''} decoding="async"></div>
+                <div class="frame"><img id="look-img-${l.id}" src="${photo(`look-${pad(l.id)}`)}" width="800" height="1000" alt="${lookAlt(l)}" draggable="false" ${Math.abs(i - start) > 1 ? 'loading="lazy"' : ''} decoding="async"></div>
                 ${l.items
                   .map((it, j) => {
                     const p = byId[it.id];
@@ -594,7 +594,7 @@ function viewLookbook(params, n) {
       <section class="lb__after" aria-labelledby="lb-index-t">
         <h2 class="display display--s" id="lb-index-t" data-reveal="lines">${lines(['Seis', 'conjuntos'])}</h2>
         <ul class="lb__index">
-          ${looks.map((l, i) => `<li><button type="button" data-jump="${i}" aria-label="Ir al conjunto ${i + 1}: ${l.title}"><span class="frame r-45"><img src="${img(`look-${pad(l.id)}`)}" width="800" height="1000" alt="" loading="lazy"></span><span>${pad(l.id)} · ${l.title}</span></button></li>`).join('')}
+          ${looks.map((l, i) => `<li><button type="button" data-jump="${i}" aria-label="Ir al conjunto ${i + 1}: ${l.title}"><span class="frame r-45"><img src="${photo(`look-${pad(l.id)}`)}" width="800" height="1000" alt="" loading="lazy"></span><span>${pad(l.id)} · ${l.title}</span></button></li>`).join('')}
         </ul>
       </section>
     </section>`,
@@ -1031,7 +1031,7 @@ function viewProduct(params, id) {
         </div>
         ${inLooks
           .slice(0, 1)
-          .map((l) => `<a class="in-look" href="#/lookbook/${l.id}"><span class="frame r-45"><img src="${img(`look-${pad(l.id)}`)}" width="800" height="1000" alt="" loading="lazy"></span><span class="in-look__label"><span class="eyebrow">Aparece en el lookbook</span><span class="link">Conjunto ${pad(l.id)} · ${l.title} ${ARROW}</span></span></a>`)
+          .map((l) => `<a class="in-look" href="#/lookbook/${l.id}"><span class="frame r-45"><img src="${photo(`look-${pad(l.id)}`)}" width="800" height="1000" alt="" loading="lazy"></span><span class="in-look__label"><span class="eyebrow">Aparece en el lookbook</span><span class="link">Conjunto ${pad(l.id)} · ${l.title} ${ARROW}</span></span></a>`)
           .join('')}
       </div>
     </article>
@@ -1160,9 +1160,9 @@ function mountProduct(el, p, onCleanup) {
 /* ═══════════════════════ SOBRE FORMA ═══════════════════════ */
 function viewAbout() {
   const P = [
-    { c: collectionById.planta, im: 'p-voladizo-2', alt: byId.voladizo.alt[1], title: 'Lo que toca el suelo' },
-    { c: collectionById.alzado, im: 'p-fuste-4', alt: byId.fuste.alt[3], title: 'Lo que cae' },
-    { c: collectionById.seccion, im: 'p-muro-4', alt: byId.muro.alt[3], title: 'Lo que hay dentro' },
+    { c: collectionById.planta, im: 'p-voladizo-lateral', alt: 'Chaqueta Voladizo carbón sobre una modelo, vista de tres cuartos.', title: 'Lo que toca el suelo' },
+    { c: collectionById.alzado, im: 'p-fuste-lateral', alt: 'Vestido Fuste tierra sobre una modelo, vista de tres cuartos.', title: 'Lo que cae' },
+    { c: collectionById.seccion, im: 'p-muro-lateral', alt: 'Jersey Muro grafito sobre una modelo, vista de tres cuartos.', title: 'Lo que hay dentro' },
   ];
   return {
     name: 'about',
@@ -1192,7 +1192,7 @@ function viewAbout() {
             <p>${x.c.text}</p>
             <a class="link" href="#/coleccion?c=${x.c.id}">Ver ${x.c.name} ${ARROW}</a>
           </div>
-          <div data-speed="${i % 2 ? -0.04 : 0.05}"><div class="frame r-45" data-reveal="clip"><img src="${img(x.im)}" width="800" height="1000" alt="${x.alt}" loading="lazy" decoding="async"></div></div>
+          <div data-speed="${i % 2 ? -0.04 : 0.05}"><div class="frame r-45" data-reveal="clip"><img src="${photo(x.im)}" width="768" height="1024" alt="${x.alt}" loading="lazy" decoding="async"></div></div>
         </div>`,
       ).join('')}
     </section>
@@ -1235,7 +1235,7 @@ function viewCheckout() {
       const summary = (lines) => `<ul class="co-lines">${lines
         .map((l) => {
           const p = byId[l.id];
-          return `<li class="co-line"><img src="${img(`p-${p.id}-1`)}" width="800" height="1000" alt=""><span><strong>${p.name}</strong><br><span class="muted">${sizeLabel(l.size)} · ${l.qty} ${l.qty === 1 ? 'ud.' : 'uds.'}</span></span><span class="price">${fmt(p.price * l.qty)}</span></li>`;
+          return `<li class="co-line"><img src="${photo(`p-${p.id}-lateral`)}" width="768" height="1024" alt=""><span><strong>${p.name}</strong><br><span class="muted">${sizeLabel(l.size)} · ${l.qty} ${l.qty === 1 ? 'ud.' : 'uds.'}</span></span><span class="price">${fmt(p.price * l.qty)}</span></li>`;
         })
         .join('')}</ul>`;
       function paint(focus = false) {
@@ -1307,11 +1307,11 @@ function viewCheckout() {
 function viewProject() {
   const caps = [
     ['Dirección de arte', 'Una marca con un concepto único —la ropa leída como arquitectura— que ordena nombres, colecciones, paleta, composición y fotografía. Marfil, negro suave y piedra; el minio, la imprimación del acero, como único acento de interacción.'],
-    ['Imagen coherente', 'Todas las imágenes salen de un mismo sistema generado por código: una figura, una luz alta desde la izquierda, un fondo de estudio y seis elementos de arquitectura. Cuerpo entero, plano medio, tejido y confección para cada prenda.'],
+    ['Imagen coherente', 'Fotografías de campaña con luz suave, estudio marfil y elementos de arquitectura. Las diez fichas muestran cuatro vistas fotográficas de cada prenda; el lookbook reúne seis conjuntos.'],
     ['Diseño de interfaz', 'Retícula editorial de doce columnas que se rompe a propósito: imágenes que cruzan columnas, titulares superpuestos y cambios de escala. Estados vacíos, errores y avisos diseñados con el mismo cuidado que la portada.'],
     ['Movimiento', 'Entrada breve de portada, recortes que se abren al desplazarse, titulares por líneas, ligeras diferencias de velocidad y una transición de imagen compartida del lookbook y el catálogo a la ficha. Todo se desactiva si el sistema pide reducir movimiento.'],
     ['Interacción', 'Lookbook con flechas, rueda, gesto y teclado; puntos que abren cada prenda; filtros y ordenación reales con transiciones FLIP; selección de talla con validación; cesta lateral con cantidades y existencias simuladas.'],
-    ['Accesibilidad y rendimiento', 'Diseño móvil primero, objetivos táctiles de 44 px, foco visible, diálogos nativos, regiones anunciadas y textos alternativos descriptivos. Sin dependencias ni librerías: 54 imágenes vectoriales que pesan unos 360 KB en total y reservan su espacio para evitar saltos.'],
+    ['Accesibilidad y rendimiento', 'Diseño móvil primero, objetivos táctiles de 44 px, foco visible, diálogos nativos, regiones anunciadas y textos alternativos descriptivos. Sin dependencias ni librerías: fotos WebP optimizadas, carga diferida y dimensiones reservadas para evitar saltos.'],
   ];
   return {
     name: 'project',
